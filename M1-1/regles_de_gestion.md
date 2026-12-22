@@ -2,6 +2,8 @@
 
 20 règles (minimum requis : 12). Tous les chiffres ont été vérifiés sur les CSV le 2026-12-21.
 
+Ces règles ont été établies collectivement par les trois membres du groupe 06.
+
 Deux sortes de preuves :
 - **Données** : constaté dans les fichiers CSV.
 - **Sujet** : imposé par le texte du projet ou par le fichier LISEZMOI.txt.
