@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" width="1060" height="660" font-family="Arial, Helvetica, sans-serif">
+<rect width="1060" height="660" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold">MCD — Banque alimentaire (groupe 06)</text>
+<line x1="480" y1="120" x2="490" y2="70" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="580" y1="120" x2="570" y2="70" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="410" y1="185" x2="230" y2="185" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="165" y1="205" x2="165" y2="380" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="650" y1="185" x2="830" y2="185" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="895" y1="205" x2="895" y2="380" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="300" y1="480" x2="410" y2="480" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="650" y1="480" x2="760" y2="480" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="410" y="120" width="240" height="130" rx="0" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="410" y1="150" x2="650" y2="150" stroke="#1f2937" stroke-width="1.2"/>
+<text x="530.0" y="141" text-anchor="middle" font-weight="bold" font-size="14">ANTENNE</text>
+<text x="422" y="167" font-size="13" text-decoration="underline">id_antenne</text>
+<text x="422" y="189" font-size="13">nom</text>
+<text x="422" y="211" font-size="13">ville</text>
+<text x="422" y="233" font-size="13">role</text>
+<rect x="30" y="380" width="270" height="196" rx="0" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="30" y1="410" x2="300" y2="410" stroke="#1f2937" stroke-width="1.2"/>
+<text x="165.0" y="401" text-anchor="middle" font-weight="bold" font-size="14">BENEVOLE</text>
+<text x="42" y="427" font-size="13" text-decoration="underline">id_benevole</text>
+<text x="42" y="449" font-size="13">nom</text>
+<text x="42" y="471" font-size="13">prenom</text>
+<text x="42" y="493" font-size="13">email</text>
+<text x="42" y="515" font-size="13">telephone</text>
+<text x="42" y="537" font-size="13">ville</text>
+<text x="42" y="559" font-size="13">date_inscription</text>
+<rect x="760" y="380" width="270" height="196" rx="0" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="760" y1="410" x2="1030" y2="410" stroke="#1f2937" stroke-width="1.2"/>
+<text x="895.0" y="401" text-anchor="middle" font-weight="bold" font-size="14">MISSION</text>
+<text x="772" y="427" font-size="13" text-decoration="underline">id_mission</text>
+<text x="772" y="449" font-size="13">libelle</text>
+<text x="772" y="471" font-size="13">categorie</text>
+<text x="772" y="493" font-size="13">debut</text>
+<text x="772" y="515" font-size="13">duree_minutes</text>
+<text x="772" y="537" font-size="13">capacite</text>
+<text x="772" y="559" font-size="13">prix_unitaire</text>
+<rect x="470" y="30" width="120" height="42" rx="18" fill="#eef2ff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="470" y1="60" x2="590" y2="60" stroke="#1f2937" stroke-width="1.2"/>
+<text x="530.0" y="51" text-anchor="middle" font-weight="bold" font-size="14">DIRIGER</text>
+<rect x="100" y="165" width="130" height="42" rx="18" fill="#eef2ff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="100" y1="195" x2="230" y2="195" stroke="#1f2937" stroke-width="1.2"/>
+<text x="165.0" y="186" text-anchor="middle" font-weight="bold" font-size="14">RATTACHER</text>
+<rect x="830" y="165" width="130" height="42" rx="18" fill="#eef2ff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="830" y1="195" x2="960" y2="195" stroke="#1f2937" stroke-width="1.2"/>
+<text x="895.0" y="186" text-anchor="middle" font-weight="bold" font-size="14">ORGANISER</text>
+<rect x="410" y="395" width="240" height="174" rx="18" fill="#eef2ff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="410" y1="425" x2="650" y2="425" stroke="#1f2937" stroke-width="1.2"/>
+<text x="530.0" y="416" text-anchor="middle" font-weight="bold" font-size="14">S'INSCRIRE</text>
+<text x="422" y="442" font-size="13" text-decoration="underline">id_inscription (*)</text>
+<text x="422" y="464" font-size="13">date_inscription</text>
+<text x="422" y="486" font-size="13">nb_places</text>
+<text x="422" y="508" font-size="13">montant</text>
+<text x="422" y="530" font-size="13">statut</text>
+<text x="422" y="552" font-size="13">id_groupe</text>
+<text x="466" y="102" text-anchor="end" font-size="13" font-weight="bold" fill="#b91c1c">(0,n)</text>
+<text x="466" y="116" text-anchor="end" font-size="11" font-style="italic">siège</text>
+<text x="594" y="102" text-anchor="start" font-size="13" font-weight="bold" fill="#b91c1c">(0,1)</text>
+<text x="594" y="116" font-size="11" font-style="italic">site</text>
+<text x="402" y="177" text-anchor="end" font-size="13" font-weight="bold" fill="#b91c1c">(0,n)</text>
+<text x="173" y="372" text-anchor="start" font-size="13" font-weight="bold" fill="#b91c1c">(1,1)</text>
+<text x="658" y="177" text-anchor="start" font-size="13" font-weight="bold" fill="#b91c1c">(0,n)</text>
+<text x="903" y="372" text-anchor="start" font-size="13" font-weight="bold" fill="#b91c1c">(1,1)</text>
+<text x="308" y="472" text-anchor="start" font-size="13" font-weight="bold" fill="#b91c1c">(0,n)</text>
+<text x="752" y="472" text-anchor="end" font-size="13" font-weight="bold" fill="#b91c1c">(0,n)</text>
+<text x="20" y="610" font-size="12" fill="#374151">(*) Identifiant propre de l'association : un bénévole peut s'inscrire plusieurs fois à la même mission (RG-19).</text>
+<text x="20" y="630" font-size="12" fill="#374151">Hors MCD (tables techniques du chargement) : BENEVOLE_DOUBLON, INSCRIPTION_REJET, GROUPE_INSCRIPTION (voir le schéma relationnel).</text>
+</svg>
