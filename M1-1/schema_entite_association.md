@@ -2,7 +2,7 @@
 
 ![MCD](mcd.svg)
 
-Fichiers : [mcd.svg](mcd.svg) (vectoriel) et [mcd.png](mcd.png) (pour le rapport). Régénérer avec `python outils/dessiner_mcd.py docs/mcd.svg`.
+Fichiers : [mcd.svg](mcd.svg) (vectoriel) et [mcd.png](mcd.png) (pour le rapport).
 
 ## Notation
 - Rectangle : **entité** ; l'identifiant est souligné.
@@ -27,7 +27,7 @@ Fichiers : [mcd.svg](mcd.svg) (vectoriel) et [mcd.png](mcd.png) (pour le rapport
 - **Association réflexive** : DIRIGER (ANTENNE ↔ ANTENNE).
 - **Association porteuse** : S'INSCRIRE, qui porte id_inscription, date_inscription, nb_places, montant, statut et id_groupe.
 
-## Points à justifier à l'oral
+## Choix de modélisation
 - **S'INSCRIRE a un identifiant propre** `id_inscription` : en Merise pur, une association est identifiée par le couple de ses entités, ce qui interdirait deux inscriptions du même bénévole à la même mission. Or RG-19 les autorise (128 couples confirmés en double dans les données).
 - **Le groupe est un attribut de l'association** (`id_groupe`, vide pour une inscription simple, RG-14). La table GROUPE_INSCRIPTION n'apparaît qu'au niveau relationnel, pour porter la date du groupe (RG-17).
 - **Hors MCD** : BENEVOLE_DOUBLON (RG-07) et INSCRIPTION_REJET (RG-10, RG-11) sont des tables techniques du chargement, pas des objets du métier.
