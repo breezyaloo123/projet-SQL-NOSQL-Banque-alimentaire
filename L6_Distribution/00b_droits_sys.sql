@@ -1,0 +1,30 @@
+-- Droits complémentaires pour L5 (exécuté par SYS dans la PDB FREEPDB1)
+ALTER SESSION SET CONTAINER = FREEPDB1;
+GRANT SELECT_CATALOG_ROLE TO banque;
+GRANT QUERY REWRITE TO banque;
+GRANT EXECUTE ON sys.dbms_rls TO banque;
+GRANT EXECUTE ON sys.dbms_fga TO banque;
+GRANT CREATE ANY CONTEXT TO banque;
+GRANT AUDIT_ADMIN TO banque;
+GRANT AUDIT_VIEWER TO banque;
+GRANT EXECUTE ON sys.dbms_audit_mgmt TO banque;
+-- Compte d'exemple : responsable du site de Marseille (ses droits viennent du rôle créé en 09)
+BEGIN
+  EXECUTE IMMEDIATE 'CREATE USER resp_marseille IDENTIFIED BY resp_marseille';
+EXCEPTION WHEN OTHERS THEN IF SQLCODE <> -1920 THEN RAISE; END IF;
+END;
+/
+GRANT CREATE SESSION TO resp_marseille;
+-- L6 : un schéma par site (fragmentation)
+BEGIN
+  FOR r IN (SELECT 'SITE_MARSEILLE' u FROM dual UNION ALL SELECT 'SITE_TOULON' FROM dual UNION ALL SELECT 'SITE_AVIGNON' FROM dual) LOOP
+    BEGIN
+      EXECUTE IMMEDIATE 'CREATE USER ' || r.u || ' IDENTIFIED BY ' || LOWER(r.u) || ' DEFAULT TABLESPACE users QUOTA UNLIMITED ON users';
+    EXCEPTION WHEN OTHERS THEN IF SQLCODE <> -1920 THEN RAISE; END IF;
+    END;
+    EXECUTE IMMEDIATE 'GRANT CREATE SESSION, CREATE TABLE TO ' || r.u;
+    EXECUTE IMMEDIATE 'ALTER USER ' || r.u || ' ACCOUNT UNLOCK';
+  END LOOP;
+END;
+/
+EXIT

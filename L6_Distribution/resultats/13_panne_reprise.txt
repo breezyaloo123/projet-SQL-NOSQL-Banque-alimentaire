@@ -1,0 +1,74 @@
+##### 0. Création de la procédure résiliente
+Procedure created.
+No errors.
+##### 1. Fonctionnement normal
+marseille  : 2054212
+toulon	   : 1436231
+avignon    : 2971332
+TOTAL (complet) : 6461775
+PL/SQL procedure successfully completed.
+##### 2. PANNE du site de Toulon (compte verrouillé)
+Session altered.
+User altered.
+--- La vue globale échoue tant qu'un site est en panne
+SELECT COUNT(*) FROM v_inscription_globale
+                     *
+ERROR at line 1:
+ORA-28000: The account is locked; login denied.
+ORA-02063: preceding line from LIEN_TOULON
+Help: https://docs.oracle.com/error-help/db/ora-28000/
+--- La procédure résiliente répond avec les sites disponibles
+marseille  : 2054212
+toulon	   : INDISPONIBLE (ORA-28000: The account is locked; login denied.)
+avignon    : 2971332
+TOTAL PARTIEL, sites absents : toulon : 5025544
+PL/SQL procedure successfully completed.
+--- Pendant la panne, une inscription locale à Marseille continue de fonctionner
+1 row created.
+Commit complete.
+INSCRIPTION_MARSEILLE_PENDANT_PANNE
+-----------------------------------
+				  1
+--- Opération groupée Marseille + Toulon pendant la panne : refusée en entier
+1 row created.
+  FROM mission@lien_toulon WHERE id_mission = (SELECT MIN(id_mission) FROM mission@lien_toulon)
+               *
+ERROR at line 3:
+ORA-28000: The account is locked; login denied.
+ORA-02063: preceding line from LIEN_TOULON
+Help: https://docs.oracle.com/error-help/db/ora-28000/
+Rollback complete.
+LIGNE_GROUPE_MARSEILLE_RESTANTE
+-------------------------------
+			      0
+##### 3. REPRISE du site de Toulon
+Session altered.
+User altered.
+--- Après la reprise : les 3 sites répondent
+marseille  : 2054224
+toulon	   : 1436231
+avignon    : 2971332
+TOTAL (complet) : 6461787
+PL/SQL procedure successfully completed.
+INSCRIPTIONS_GLOBALES
+---------------------
+	       350873
+--- L'inscription faite à Marseille pendant la panne est bien là
+INSCRIPTION_9000001
+-------------------
+		  1
+--- Opération groupée Marseille + Toulon (validation en deux phases) : acceptée quand tout répond
+1 row created.
+1 row created.
+Commit complete.
+SITE		  NB
+--------- ----------
+Marseille	   2
+Toulon		   1
+--- Nettoyage des lignes de test
+2 rows deleted.
+1 row deleted.
+Commit complete.
+INSCRIPTIONS_GLOBALES
+---------------------
+	       350872

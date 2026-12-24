@@ -1,0 +1,107 @@
+##### Droits SYS et création des schémas de site
+Session altered.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+PL/SQL procedure successfully completed.
+Grant succeeded.
+PL/SQL procedure successfully completed.
+##### Droits du siège
+Grant succeeded.
+Grant succeeded.
+##### Fragment du site marseille
+Table dropped.
+Table dropped.
+old  11:   CONSTRAINT ck_f_mission_site CHECK (id_antenne = &antenne)
+new  11:   CONSTRAINT ck_f_mission_site CHECK (id_antenne = 2)
+Table created.
+Table created.
+old   1: INSERT INTO mission SELECT * FROM banque.mission WHERE id_antenne = &antenne
+new   1: INSERT INTO mission SELECT * FROM banque.mission WHERE id_antenne = 2
+18226 rows created.
+old   2: SELECT i.* FROM banque.inscription i WHERE i.id_mission IN (SELECT id_mission FROM banque.mission WHERE id_antenne = &antenne)
+new   2: SELECT i.* FROM banque.inscription i WHERE i.id_mission IN (SELECT id_mission FROM banque.mission WHERE id_antenne = 2)
+112091 rows created.
+Commit complete.
+Index created.
+  MISSIONS INSCRIPTIONS
+---------- ------------
+     18226	 112091
+1 row selected.
+##### Fragment du site toulon
+Table dropped.
+Table dropped.
+old  11:   CONSTRAINT ck_f_mission_site CHECK (id_antenne = &antenne)
+new  11:   CONSTRAINT ck_f_mission_site CHECK (id_antenne = 3)
+Table created.
+Table created.
+old   1: INSERT INTO mission SELECT * FROM banque.mission WHERE id_antenne = &antenne
+new   1: INSERT INTO mission SELECT * FROM banque.mission WHERE id_antenne = 3
+12545 rows created.
+old   2: SELECT i.* FROM banque.inscription i WHERE i.id_mission IN (SELECT id_mission FROM banque.mission WHERE id_antenne = &antenne)
+new   2: SELECT i.* FROM banque.inscription i WHERE i.id_mission IN (SELECT id_mission FROM banque.mission WHERE id_antenne = 3)
+77574 rows created.
+Commit complete.
+Index created.
+  MISSIONS INSCRIPTIONS
+---------- ------------
+     12545	  77574
+1 row selected.
+##### Fragment du site avignon
+Table dropped.
+Table dropped.
+old  11:   CONSTRAINT ck_f_mission_site CHECK (id_antenne = &antenne)
+new  11:   CONSTRAINT ck_f_mission_site CHECK (id_antenne = 4)
+Table created.
+Table created.
+old   1: INSERT INTO mission SELECT * FROM banque.mission WHERE id_antenne = &antenne
+new   1: INSERT INTO mission SELECT * FROM banque.mission WHERE id_antenne = 4
+26372 rows created.
+old   2: SELECT i.* FROM banque.inscription i WHERE i.id_mission IN (SELECT id_mission FROM banque.mission WHERE id_antenne = &antenne)
+new   2: SELECT i.* FROM banque.inscription i WHERE i.id_mission IN (SELECT id_mission FROM banque.mission WHERE id_antenne = 4)
+161207 rows created.
+Commit complete.
+Index created.
+  MISSIONS INSCRIPTIONS
+---------- ------------
+     26372	 161207
+1 row selected.
+##### Liens et vues globales
+Database link dropped.
+Database link dropped.
+Database link dropped.
+Database link created.
+Database link created.
+Database link created.
+View created.
+View created.
+=== Vérification : les vues globales retrouvent exactement les tables centrales ===
+MISSIONS_GLOBALES MISSIONS_CENTRALES INSCRIPTIONS_GLOBALES INSCRIPTIONS_CENTRALES
+----------------- ------------------ --------------------- ----------------------
+	    57143	       57143		    350872		   350872
+1 row selected.
+=== Chiffre d'affaires par site, calculé sur les fragments (comparer à C5, sur les inscriptions valides confirmées) ===
+SITE		  CA
+--------- ----------
+Avignon      2971332
+Marseille    2054212
+Toulon	     1436231
+3 rows selected.
+=== Jointure distribuée : places confirmées par site de mission, bénévole local du siège ===
+SITE_RATTACHEMENT_BENEVOLE			   SITE_MISS	     NB
+-------------------------------------------------- --------- ----------
+Site Avignon					   Avignon	 140002
+Site Avignon					   Marseille	   3610
+Site Avignon					   Toulon	   2780
+Site Marseille					   Avignon	   4382
+Site Marseille					   Marseille	  96645
+Site Marseille					   Toulon	   2514
+Site Toulon					   Avignon	   4177
+Site Toulon					   Marseille	   3073
+Site Toulon					   Toulon	  66313
+9 rows selected.

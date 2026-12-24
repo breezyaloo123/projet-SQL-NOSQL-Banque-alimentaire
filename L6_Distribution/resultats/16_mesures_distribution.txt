@@ -1,0 +1,53 @@
+=== M1 : chiffre d'affaires par site, base CENTRALE (1re exécution puis 2e)
+NOM							   CA
+-------------------------------------------------- ----------
+Site Avignon					      2971332
+Site Marseille					      2054212
+Site Toulon					      1436231
+Elapsed: 00:00:00.32
+NOM							   CA
+-------------------------------------------------- ----------
+Site Avignon					      2971332
+Site Marseille					      2054212
+Site Toulon					      1436231
+Elapsed: 00:00:00.06
+=== M1 : même résultat, sur les FRAGMENTS par la vue globale (liens)
+SITE		  CA
+--------- ----------
+Avignon      2971332
+Marseille    2054212
+Toulon	     1436231
+Elapsed: 00:00:05.23
+SITE		  CA
+--------- ----------
+Avignon      2971332
+Marseille    2054212
+Toulon	     1436231
+Elapsed: 00:00:00.18
+=== M2 : une requête LOCALE à un site (historique d'une mission de Marseille), lien vers le fragment
+  COUNT(*)
+----------
+	 3
+Elapsed: 00:00:01.03
+  COUNT(*)
+----------
+	 3
+Elapsed: 00:00:00.00
+=== M3 : jointure distribuée avec les bénévoles du siège (inscriptions de bénévoles de Toulon sur les 3 sites)
+SITE		  NB
+--------- ----------
+Avignon 	4491
+Marseille	3286
+Toulon	       72009
+Elapsed: 00:00:00.76
+SITE		  NB
+--------- ----------
+Avignon 	4491
+Marseille	3286
+Toulon	       72009
+Elapsed: 00:00:00.10
+=== Part des inscriptions valides faites hors du site de rattachement du bénévole
+PCT_HORS_SITE INSCRIPTIONS
+------------- ------------
+	 6.23	    350872
+Elapsed: 00:00:00.16

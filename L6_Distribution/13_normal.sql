@@ -1,0 +1,3 @@
+SET SERVEROUTPUT ON
+EXEC p_ca_resilient
+EXIT
