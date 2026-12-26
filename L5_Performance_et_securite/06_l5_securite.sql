@@ -267,4 +267,190 @@ SELECT id_benevole FROM banque.v_inscriptions_compta FETCH FIRST 1 ROW ONLY; -- 
 SELECT COUNT(*) FROM banque.inscription;                                    -- ORA-00942
 SELECT COUNT(*) FROM banque.benevole;                                       -- ORA-00942
 
--- @P3 Preuve COORD_MARSEILLE (VPD id_antenne = 2 +
+-- @P3 Preuve COORD_MARSEILLE (VPD id_antenne = 2 + masquage DBMS_REDACT)
+-- connexion: coord_marseille/mars_tp (FREEPDB1)
+SELECT role FROM session_roles;
+
+SELECT
+    (SELECT COUNT(*) FROM banque.benevole)    AS benevoles_vus,    -- Attendu d'apres nos echanges : 6 887
+    (SELECT COUNT(*) FROM banque.mission)     AS missions_vues,    -- Attendu d'apres nos echanges : 18 226
+    (SELECT COUNT(*) FROM banque.inscription) AS insc_vues         -- Attendu d'apres nos echanges : 112 091
+FROM dual;
+
+-- Verifie qu'une seule antenne remonte dans BENEVOLE et MISSION (uniquement 2)
+SELECT DISTINCT id_antenne FROM banque.benevole ORDER BY id_antenne;
+SELECT DISTINCT id_antenne FROM banque.mission  ORDER BY id_antenne;
+
+-- Preuve RG-03 / RG-04 : INSCRIPTION filtree par site de la mission (2),
+-- tandis que BENEVOLE reste filtre par site du benevole (2).
+SELECT DISTINCT m.id_antenne AS site_des_missions_inscrites
+FROM banque.inscription i
+JOIN banque.mission m ON m.id_mission = i.id_mission
+ORDER BY m.id_antenne;
+
+SELECT
+    COUNT(*) AS insc_visibles,
+    COUNT(i.id_benevole) AS insc_avec_id_benevole,
+    COUNT(b.id_benevole) AS benevoles_visibles_meme_site,
+    COUNT(CASE WHEN i.id_benevole IS NOT NULL AND b.id_benevole IS NULL THEN 1 END) AS benevoles_autres_sites_masques_vpd
+FROM banque.inscription i
+LEFT JOIN banque.benevole b ON b.id_benevole = i.id_benevole;
+
+-- Preuve DBMS_REDACT : telephone masque a partir du caractere 5, email a partir du caractere 2
+SELECT id_benevole, nom, prenom, email, telephone, id_antenne
+FROM banque.benevole
+WHERE email IS NOT NULL AND telephone IS NOT NULL
+ORDER BY id_benevole
+FETCH FIRST 10 ROWS ONLY;
+
+-- Verifie que les valeurs NULL d'email restent NULL malgre le masquage
+SELECT COUNT(*) AS emails_null
+FROM banque.benevole
+WHERE email IS NULL;
+
+-- Verifications d'isolation (0 ligne renvoyee par VPD, pas d'erreur)
+SELECT COUNT(*) AS benevoles_toulon_vus FROM banque.benevole WHERE id_antenne = 3;   -- Attendu : 0
+SELECT COUNT(*) AS missions_avignon_vues FROM banque.mission WHERE id_antenne = 4;  -- Attendu : 0
+
+-- Refus attendus (droits insuffisants / objets non autorises)
+UPDATE banque.benevole SET ville = 'Test' WHERE ROWNUM = 1;       -- ORA-01031
+SELECT COUNT(*) FROM banque.mv_ca_site_categ_mois;                -- ORA-00942
+SELECT COUNT(*) FROM banque.v_inscriptions_compta;                -- ORA-00942
+SELECT COUNT(*) FROM unified_audit_trail;                         -- ORA-00942
+
+
+-- @P4 Preuve COORD_TOULON (VPD id_antenne = 3 + masquage DBMS_REDACT)
+-- connexion: coord_toulon/toul_tp (FREEPDB1)
+SELECT role FROM session_roles;
+
+SELECT
+    (SELECT COUNT(*) FROM banque.benevole)    AS benevoles_vus,    -- Attendu d'apres nos echanges : 4 724
+    (SELECT COUNT(*) FROM banque.mission)     AS missions_vues,    -- Attendu d'apres nos echanges : 12 545
+    (SELECT COUNT(*) FROM banque.inscription) AS insc_vues         -- Attendu d'apres nos echanges : 77 574
+FROM dual;
+
+SELECT DISTINCT id_antenne FROM banque.benevole ORDER BY id_antenne;   -- Attendu : 3
+SELECT DISTINCT id_antenne FROM banque.mission  ORDER BY id_antenne;   -- Attendu : 3
+
+SELECT DISTINCT m.id_antenne AS site_des_missions_inscrites
+FROM banque.inscription i
+JOIN banque.mission m ON m.id_mission = i.id_mission
+ORDER BY m.id_antenne;                                                  -- Attendu : 3
+
+SELECT id_benevole, nom, prenom, email, telephone, id_antenne
+FROM banque.benevole
+WHERE email IS NOT NULL AND telephone IS NOT NULL
+ORDER BY id_benevole
+FETCH FIRST 5 ROWS ONLY;
+
+SELECT COUNT(*) AS benevoles_marseille_vus FROM banque.benevole WHERE id_antenne = 2; -- Attendu : 0
+
+
+-- @P5 Preuve COORD_AVIGNON (VPD id_antenne = 4 + masquage DBMS_REDACT)
+-- connexion: coord_avignon/avig_tp (FREEPDB1)
+SELECT role FROM session_roles;
+
+SELECT
+    (SELECT COUNT(*) FROM banque.benevole)    AS benevoles_vus,    -- Attendu d'apres nos echanges : 9 722
+    (SELECT COUNT(*) FROM banque.mission)     AS missions_vues,    -- Attendu d'apres nos echanges : 26 372
+    (SELECT COUNT(*) FROM banque.inscription) AS insc_vues         -- Attendu d'apres nos echanges : 161 207
+FROM dual;
+
+SELECT DISTINCT id_antenne FROM banque.benevole ORDER BY id_antenne;   -- Attendu : 4
+SELECT DISTINCT id_antenne FROM banque.mission  ORDER BY id_antenne;   -- Attendu : 4
+
+SELECT DISTINCT m.id_antenne AS site_des_missions_inscrites
+FROM banque.inscription i
+JOIN banque.mission m ON m.id_mission = i.id_mission
+ORDER BY m.id_antenne;                                                  -- Attendu : 4
+
+SELECT id_benevole, nom, prenom, email, telephone, id_antenne
+FROM banque.benevole
+WHERE email IS NOT NULL AND telephone IS NOT NULL
+ORDER BY id_benevole
+FETCH FIRST 5 ROWS ONLY;
+
+SELECT COUNT(*) AS benevoles_marseille_vus FROM banque.benevole WHERE id_antenne = 2; -- Attendu : 0
+
+
+-- @P6 Flush audit unifie + test DML sans effet (pour tracer SELECT et UPDATE)
+-- connexion: system/oracle (FREEPDB1)
+-- Lance un UPDATE sans modification reelle suivi d'un ROLLBACK pour generer
+-- une trace DML sans alterer les donnees de la base.
+UPDATE banque.benevole SET ville = ville WHERE id_benevole = 1;
+ROLLBACK;
+
+BEGIN
+    DBMS_AUDIT_MGMT.FLUSH_UNIFIED_AUDIT_TRAIL;
+END;
+/
+
+
+-- @P7 Preuve DPO_BANQUE (vision globale BENEVOLE non masquee + AUDIT_VIEWER)
+-- connexion: dpo_banque/dpo_tp (FREEPDB1)
+SELECT role FROM session_roles;   -- Attendu : ROLE_DPO, AUDIT_VIEWER
+
+-- Aucun filtre VPD sur BENEVOLE : toutes les antennes sont visibles
+SELECT id_antenne, COUNT(*) AS nb_benevoles
+FROM banque.benevole
+GROUP BY id_antenne
+ORDER BY id_antenne;
+
+SELECT COUNT(*) AS total_benevoles,
+       SUM(CASE WHEN email IS NULL THEN 1 ELSE 0 END) AS emails_null
+FROM banque.benevole;             -- Verifier 21 263 vs 21 333 et emails_null = 24
+
+-- Aucun masquage DBMS_REDACT : coordonnees en clair pour le DPO
+SELECT id_benevole, nom, prenom, email, telephone, id_antenne
+FROM banque.benevole
+WHERE email IS NOT NULL AND telephone IS NOT NULL
+ORDER BY id_benevole
+FETCH FIRST 10 ROWS ONLY;
+
+-- Consultation de l'audit unifie (traces de @P1 a @P6)
+SELECT dbusername, action_name, return_code, COUNT(*) AS nb_evenements
+FROM unified_audit_trail
+WHERE unified_audit_policies LIKE '%POL_AUDIT_BANQUE_BENEVOLE%'
+GROUP BY dbusername, action_name, return_code
+ORDER BY dbusername, action_name, return_code;
+
+SELECT event_timestamp, dbusername, action_name,
+       object_schema, object_name, return_code, sql_text
+FROM unified_audit_trail
+WHERE unified_audit_policies LIKE '%POL_AUDIT_BANQUE_BENEVOLE%'
+ORDER BY event_timestamp DESC
+FETCH FIRST 20 ROWS ONLY;
+
+-- Refus attendus (moindre privilege : le DPO n'a pas acces aux missions ni aux inscriptions)
+SELECT COUNT(*) FROM banque.mission;      -- ORA-00942
+SELECT COUNT(*) FROM banque.inscription;  -- ORA-00942
+
+
+-- @P8 Controle global des politiques et privileges (metadata pour le rapport L5)
+-- connexion: system/oracle (FREEPDB1)
+SELECT object_owner, object_name, policy_name, function,
+       sel, ins, upd, del, enable, chk_option
+FROM dba_policies
+WHERE object_owner = 'BANQUE'
+ORDER BY object_name, policy_name;
+
+SELECT object_owner, object_name, policy_name,
+       column_name, function_type, expression
+FROM redaction_columns
+WHERE object_owner = 'BANQUE'
+ORDER BY object_name, column_name;
+
+SELECT policy_name, enabled_option, entity_name, success, failure
+FROM audit_unified_enabled_policies
+WHERE policy_name = 'POL_AUDIT_BANQUE_BENEVOLE';
+
+SELECT grantee, granted_role
+FROM dba_role_privs
+WHERE grantee IN (
+    'CONSULT_ANTENNE', 'COMPTABLE_BANQUE',
+    'COORD_MARSEILLE', 'COORD_TOULON', 'COORD_AVIGNON',
+    'DPO_BANQUE'
+)
+ORDER BY grantee, granted_role;
+
+SELECT * FROM banque.antenne ORDER BY id_antenne;
