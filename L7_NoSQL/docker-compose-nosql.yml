@@ -1,0 +1,21 @@
+# Stack NoSQL L7 : Redis (pic de trafic) + Neo4j (recommandation par graphe)
+# Usage : docker compose -f L7_NoSQL/docker-compose-nosql.yml up -d
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: nosql-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: nosql-neo4j
+    ports:
+      - "7474:7474"   # Interface web Neo4j Browser
+      - "7687:7687"   # Protocole Bolt
+    environment:
+      NEO4J_AUTH: "neo4j/BanqueAlim2026"
+      NEO4J_server_memory_heap_initial__size: "256m"
+      NEO4J_server_memory_heap_max__size: "512m"
+      NEO4J_server_memory_pagecache_size: "128m"
