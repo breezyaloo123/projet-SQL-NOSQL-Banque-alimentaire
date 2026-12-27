@@ -12,7 +12,7 @@
    docker cp inscriptions.csv oracle-bdd:/tmp/csv/
    ```
 2. Exécuter [02a_setup_directory_system.sql](./02a_setup_directory_system.sql) en tant que **`SYSTEM`** (`BDD-system` sur `FREEPDB1`) pour déclarer le `DIRECTORY` Oracle `DIR_CSV_G06`.
-3. Exécuter [02_chargement_csv.sql](./02_chargement_csv.sql) en tant que **`CLUB`** (`BDD-club` sur `FREEPDB1`) pour charger les 4 CSV via tables externes UTF-8 (`AL32UTF8`) avec traitement des défauts.
+3. Exécuter [02_chargement_csv.sql](./02_chargement_csv.sql) en tant que **`BANQUE`** (`banque/banque` sur `FREEPDB1`) pour charger les 4 CSV via tables externes UTF-8 (`AL32UTF8`) avec traitement des défauts.
 
 ### Volumes chargés et traitement des défauts
 

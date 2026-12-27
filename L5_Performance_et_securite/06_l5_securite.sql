@@ -380,8 +380,12 @@ SELECT COUNT(*) AS benevoles_marseille_vus FROM banque.benevole WHERE id_antenne
 UPDATE banque.benevole SET ville = ville WHERE id_benevole = 1;
 ROLLBACK;
 
+-- Depuis Oracle 21c l'audit unifie est ecrit immediatement : la procedure de flush
+-- n'existe plus et l'appel est ignore s'il echoue.
 BEGIN
-    DBMS_AUDIT_MGMT.FLUSH_UNIFIED_AUDIT_TRAIL;
+    EXECUTE IMMEDIATE 'BEGIN DBMS_AUDIT_MGMT.FLUSH_UNIFIED_AUDIT_TRAIL; END;';
+EXCEPTION
+    WHEN OTHERS THEN NULL;
 END;
 /
 
@@ -434,8 +438,8 @@ FROM dba_policies
 WHERE object_owner = 'BANQUE'
 ORDER BY object_name, policy_name;
 
-SELECT object_owner, object_name, policy_name,
-       column_name, function_type, expression
+SELECT object_owner, object_name,
+       column_name, function_type, function_parameters
 FROM redaction_columns
 WHERE object_owner = 'BANQUE'
 ORDER BY object_name, column_name;

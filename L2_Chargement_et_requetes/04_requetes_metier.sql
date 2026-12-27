@@ -2,7 +2,7 @@
 -- Projet Data Storage Systems (SQL & NoSQL) - Groupe 06 : Banque alimentaire
 -- Livrable L2 : 10 requetes metier (incluant LEFT JOIN, HAVING, sous-requete
 --               correllee, division relationnelle et fonction de fenetrage)
--- A executer en tant que CLUB sur FREEPDB1 (connexion BDD-club)
+-- A executer en tant que BANQUE sur FREEPDB1 (connexion banque/banque)
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -24,7 +24,7 @@ LEFT JOIN (
     WHERE statut = 'CONFIRMEE'
     GROUP BY id_mission
 ) occ ON occ.id_mission = m.id_mission
-WHERE a.role = 'site'
+WHERE a.role = 'SITE'
 GROUP BY a.nom
 ORDER BY a.nom;
 

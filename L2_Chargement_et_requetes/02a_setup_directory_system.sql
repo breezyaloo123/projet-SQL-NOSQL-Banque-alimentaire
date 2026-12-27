@@ -6,4 +6,4 @@
 -- ============================================================================
 
 CREATE OR REPLACE DIRECTORY dir_csv_g06 AS '/tmp/csv';
-GRANT READ, WRITE ON DIRECTORY dir_csv_g06 TO club;
+GRANT READ, WRITE ON DIRECTORY dir_csv_g06 TO banque;

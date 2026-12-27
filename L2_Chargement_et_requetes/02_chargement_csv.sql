@@ -2,7 +2,7 @@
 -- Projet Data Storage Systems (SQL & NoSQL) - Groupe 06 : Banque alimentaire
 -- Livrable L2 (etape 2/2) : Chargement des CSV + traitement des defauts
 -- Adapte au schema retenu par le groupe (7 tables)
--- A executer en tant que CLUB sur FREEPDB1 (connexion BDD-club)
+-- A executer en tant que BANQUE sur FREEPDB1 (connexion banque/banque)
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -135,13 +135,13 @@ REJECT LIMIT 0;
 -- 2. Chargement de ANTENNE (siege en premier pour respecter FK_ANTENNE_SIEGE)
 -- ----------------------------------------------------------------------------
 INSERT INTO antenne (id_antenne, nom, ville, role, id_siege)
-SELECT id_antenne, TRIM(nom), TRIM(ville), TRIM(role), NULL
+SELECT id_antenne, TRIM(nom), TRIM(ville), 'SIEGE', NULL
 FROM ext_antenne
 WHERE TRIM(role) = 'siège';
 
 INSERT INTO antenne (id_antenne, nom, ville, role, id_siege)
-SELECT e.id_antenne, TRIM(e.nom), TRIM(e.ville), TRIM(e.role),
-       (SELECT id_antenne FROM antenne WHERE role = 'siège')
+SELECT e.id_antenne, TRIM(e.nom), TRIM(e.ville), 'SITE',
+       (SELECT id_antenne FROM antenne WHERE role = 'SIEGE')
 FROM ext_antenne e
 WHERE TRIM(e.role) = 'site';
 
@@ -224,13 +224,13 @@ SELECT
     e.id_inscription,
     e.id_benevole,
     e.id_mission,
-    TRIM(e.date_inscription),
+    TO_DATE(TRIM(e.date_inscription), 'YYYY-MM-DD HH24:MI:SS'),
     e.nb_places,
     e.montant,
     TRIM(e.statut),
     TRIM(e.id_groupe),
     CASE
-        WHEN m.id_mission IS NULL THEN 'RESSOURCE_INEXISTANTE'
+        WHEN m.id_mission IS NULL THEN 'MISSION_INEXISTANTE'
         WHEN e.montant < 0 THEN 'MONTANT_NEGATIF'
         WHEN TO_TIMESTAMP(TRIM(e.date_inscription), 'YYYY-MM-DD HH24:MI:SS') > m.debut THEN 'DATE_APRES_DEBUT'
     END AS motif
