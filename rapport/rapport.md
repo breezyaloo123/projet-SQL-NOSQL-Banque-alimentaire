@@ -98,7 +98,7 @@ La table plate recopie les données d'un bénévole à chaque inscription (envir
 | Package de l'opération groupée multi-sites, tout ou rien, refusant la sur-réservation | `PKG_INSCRIPTION.inscrire_groupe` : 2 à 4 missions distinctes sur un ou plusieurs sites, un seul groupe créé ou rien ; verrouillage des missions dans l'ordre croissant ; `annuler_groupe` | `07` |
 | Anomalie de concurrence à deux sessions, puis corrigée | mission 990010 à une place, deux sessions simultanées ; contrôle désactivé : 2 places prises ; contrôle actif : la seconde session attend puis est refusée | `09a`, `09c`, annexe C |
 
-| Test (`08_l4_tests_validation.sql`) | Résultat |
+| Test (08_l4_tests_validation.sql) | Résultat |
 |---|---|
 | Bénévole ou mission rattaché au siège (T1, T2) | refusé, RG-02 et RG-03 |
 | Montant différent de places × prix (T3) ; date après le début (T4) | refusé, `ORA-20003` et `ORA-20004` |
