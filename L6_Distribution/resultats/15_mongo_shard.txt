@@ -1,0 +1,17 @@
+--- Répartition par shard
+shard2-rs  documents= 115377 (32.9 %)  taille=18.2 Mo
+shard3-rs  documents= 118909 (33.9 %)  taille=18.8 Mo
+shard1-rs  documents= 116586 (33.2 %)  taille=18.4 Mo
+shard1-rs chunks=1
+shard2-rs chunks=1
+shard3-rs chunks=1
+--- Requête sur la clé (id_mission) : ciblée sur un seul shard ?
+stage = SINGLE_SHARD ; shards interrogés = 1 ; docs examinés = 12 ; ms = 1
+--- Requête hors clé (id_benevole) : diffusée à tous les shards ?
+stage = SHARD_MERGE ; shards interrogés = 3 ; docs examinés = 350872 ; ms = 69
+--- Même requête hors clé, avec un index sur id_benevole
+stage = SHARD_MERGE ; shards interrogés = 3 ; docs examinés = 21 ; ms = 17
+--- Chiffre d'affaires par site (confirmées) : doit retrouver C5
+Avignon 2971332
+Marseille 2054212
+Toulon 1436231

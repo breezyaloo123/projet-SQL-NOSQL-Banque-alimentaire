@@ -1,0 +1,4 @@
+donnees_mongo/
+donnees_nosql/
+resultats_tmp/
+*.log

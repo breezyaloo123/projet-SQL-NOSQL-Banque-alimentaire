@@ -131,6 +131,7 @@ BEFORE EACH ROW IS
   v_montant_calc NUMBER;
   v_controler_m  BOOLEAN := FALSE;
   v_controler_d  BOOLEAN := FALSE;
+  v_trouvee      BOOLEAN := TRUE;
   v_old_conf     NUMBER  := 0;
   v_new_conf     NUMBER  := 0;
 BEGIN
@@ -160,11 +161,11 @@ BEGIN
     EXCEPTION
       WHEN NO_DATA_FOUND THEN
         -- Laisse FK_INSC_MISSION lever ORA-02291 (ou NN_INSC_MISSION si NULL)
-        RETURN;
+        v_trouvee := FALSE;
     END;
 
     -- RG-11 : date_inscription <= mission.debut
-    IF v_controler_d AND :NEW.date_inscription > v_debut THEN
+    IF v_trouvee AND v_controler_d AND :NEW.date_inscription > v_debut THEN
       RAISE_APPLICATION_ERROR(
         -20004,
         'RG-11 violee : date_inscription ('
@@ -175,7 +176,7 @@ BEGIN
     END IF;
 
     -- RG-10 : montant = nb_places * prix_unitaire (ignore si nb_places <= 0 pour laisser CK_INSC_PLACES agir)
-    IF v_controler_m AND :NEW.nb_places IS NOT NULL AND :NEW.nb_places > 0 THEN
+    IF v_trouvee AND v_controler_m AND :NEW.nb_places IS NOT NULL AND :NEW.nb_places > 0 THEN
       v_montant_calc := ROUND(:NEW.nb_places * v_prix, 2);
       IF INSERTING AND :NEW.montant IS NULL THEN
         :NEW.montant := v_montant_calc;

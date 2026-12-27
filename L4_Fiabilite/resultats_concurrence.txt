@@ -1,0 +1,24 @@
+=== Preparation : mission 990010 (capacite 1)
+Missions de test 990010..990012 pretes.
+
+=== 1. ANOMALIE : sans controle (trigger desactive), les deux sessions reussissent
+Trigger altered.
+session benevole 2 : insertion acceptee
+session benevole 2 : COMMIT
+session benevole 1 : insertion acceptee
+session benevole 1 : COMMIT
+places confirmees sur la mission 990010 : 2 pour une capacite de 1
+
+=== 2. CORRECTION : trigger actif (verrou sur la mission, controle apres verrouillage)
+Trigger altered.
+2 rows deleted.
+Commit complete.
+session benevole 1 : insertion acceptee
+session benevole 1 : COMMIT
+session benevole 2 : refusee -> ORA-20005: RG-13 violee : sur-reservation
+refusee sur la mission 990010 (2 places confirmees pour une capacite
+places confirmees sur la mission 990010 : 1 pour une capacite de 1
+
+=== Nettoyage
+			 40
+1 row selected.

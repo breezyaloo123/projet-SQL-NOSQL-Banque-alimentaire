@@ -18,7 +18,7 @@ Anomalies que cette table provoquerait :
 2. **2FN** : id_inscription est la clé, mais les colonnes du bénévole dépendent de id_benevole seul, et celles de la mission de id_mission seul. On crée **BENEVOLE** (id_benevole → nom, prenom, email, ...) et **MISSION** (id_mission → libelle, categorie, ...).
 3. **3FN** : dans BENEVOLE, nom/ville de l'antenne dépendent de id_antenne, pas de id_benevole ; dans MISSION, pareil. On crée **ANTENNE** (id_antenne → nom, ville, role, id_siege).
 4. **Groupe** : date_creation_groupe dépend de id_groupe seul. On crée **GROUPE_INSCRIPTION**.
-5. **Résultat** : ANTENNE, BENEVOLE, MISSION, INSCRIPTION, GROUPE_INSCRIPTION. Ce sont les tables de `sql/01_creation.sql`.
+5. **Résultat** : ANTENNE, BENEVOLE, MISSION, INSCRIPTION, GROUPE_INSCRIPTION. Ce sont les tables de `L1_Modèle/sql/01_creation.sql`.
 
 ## 1. Dépendances fonctionnelles
 
@@ -49,12 +49,12 @@ Ce que la normalisation a évité dans le modèle : sans table GROUPE_INSCRIPTIO
 ## 3. Dénormalisation justifiée
 
 **Candidat : `INSCRIPTION.montant`** (redondant avec `MISSION.prix_unitaire × INSCRIPTION.nb_places`).
-- Pourquoi le garder : c'est un montant historique : si le prix d'une mission change un jour, le montant déjà facturé doit rester celui de l'inscription. Dans les données actuelles, le prix n'a jamais changé (0 écart), l'argument est donc un choix de conception, pas un constat. Les requêtes de chiffre d'affaires (Q6, C5) lisent `montant` directement, sans jointure sur 57 143 missions.
+- Pourquoi le garder : c'est un montant historique : si le prix d'une mission change un jour, le montant déjà facturé doit rester celui de l'inscription. Dans les données actuelles, le prix n'a jamais changé (0 écart), l'argument est donc un choix de conception, pas un constat. Les requêtes de chiffre d'affaires (C5) lisent `montant` directement, sans jointure sur 57 143 missions.
 - Contrôle : les données sources respectent `montant = prix × nb_places` dans tous les cas sauf 57 montants négatifs, rejetés en C2 (RG-10).
 - Coût accepté : un risque d'incohérence si on modifie le prix ; il est limité par le contrôle `ck_insc_montant` (montant ≥ 0) et pourra être surveillé par un trigger (L4).
 
-**Autre candidat étudié : une colonne de site dans INSCRIPTION** (site de la mission, pour les requêtes Q8, Q10 et C5).
-- Non retenu : la mesure faite en L5 montre qu'une vue matérialisée suffit. Le calcul du chiffre d'affaires par site et par mois passe de 2 726 à 2 blocs lus (voir L5, requête S3). Elle évite de dénormaliser les tables de base.
+**Autre candidat étudié : une colonne de site dans INSCRIPTION** (site de la mission, pour la requête C5).
+- Non retenu : la vue matérialisée de L5 (chiffre d'affaires par site, catégorie et mois) suffit. Elle évite de dénormaliser les tables de base.
 
 ## 4. Conclusion
 

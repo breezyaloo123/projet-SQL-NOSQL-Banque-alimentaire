@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Projet Data Storage Systems (SQL & NoSQL) - Groupe 06 : Banque alimentaire
 -- Livrable L2 : Les 9 requetes de controle (C1 a C9)
--- A executer en tant que CLUB sur FREEPDB1 (connexion BDD-club)
+-- A executer en tant que BANQUE sur FREEPDB1 (connexion banque/banque)
 -- ============================================================================
 
 -- C1 : Nombre de personnes distinctes (attendu : 21 263)
