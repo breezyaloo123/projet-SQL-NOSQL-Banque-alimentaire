@@ -16,7 +16,7 @@ Sujet n°6 : siège à Paris, sites de Marseille, Toulon et Avignon ; 21 263 bé
 | `L7_NoSQL/` | L7 | Redis (pic de trafic), Neo4j (recommandation) |
 | `L8_ADR/` | L8 | ADR-01 (fragmenter par site), ADR-02 (Redis pour les places) |
 | `rapport/rapport.md` | Rapport | tableau C1–C9, un tableau par livrable, ADR, annexes |
-| `journal.md`, `declaration_ia.md` | Obligatoires | journal de bord daté, déclaration d'usage de l'IA |
+| `Journal_de_bord.md`, `Declaration_usage_IA.md` | Obligatoires | journal de bord daté, déclaration d'usage de l'IA |
 
 ## Prérequis
 Kit du cours (Oracle Free dans Docker, conteneur `oracle-bdd`, service `FREEPDB1`), Git Bash, les 4 CSV du groupe dans `/tmp/csv` du conteneur. L7 : Docker et Python 3.
