@@ -39,11 +39,11 @@ Entrées reprises de l'historique Git du dépôt (dates et auteurs des commits).
 
 ## Partie L2 · Chargement et requêtes (M1-2)
 
-- **19/12/2026 — Audit exploratoire des CSV (`donnees_groupe_06.zip`)** :
+- **19/11/2026 — Audit exploratoire des CSV (`donnees_groupe_06.zip`)** :
   - Recensement des volumes (`antennes.csv` : 4, `benevoles.csv` : 21 333, `missions.csv` : 57 143, `inscriptions.csv` : 351 230) et des défauts volontaires : `70` doublons d'e-mails (casse/espaces), `24` bénévoles sans e-mail, `358` opérations non valides (`229` missions inexistantes, `72` dates postérieures au début de mission, `57` montants négatifs) et `40` missions en sur-réservation historique.
   - Décision : fusion tracée des `70` doublons dans `BENEVOLE_DOUBLON` avec réattachement de leurs `1 148` inscriptions au bénévole canonique, et rejet tracé des `358` lignes invalides dans `INSCRIPTION_REJET` (pour C2).
   - Piège évité sur **C6** : grouper par `id_benevole` brut donnait `12 193` au lieu de **`12 183`** (double comptage des personnes en doublon). Le réattachement corrige C6 et confirme que `100 %` des `2 360` groupes (`id_groupe`) appartiennent à une seule personne distincte.
-- **20/12/2026 — Chargement Oracle 26ai Free, C1–C9 et 10 requêtes métier** :
+- **01/12/2026 — Chargement Oracle 26ai Free, C1–C9 et 10 requêtes métier** :
   - Chargement 100 % SQL via 4 tables externes Oracle (`ORGANIZATION EXTERNAL`, encodage `AL32UTF8`, ~16 s) avec script préalable `02a_setup_directory_system.sql` en `SYSTEM` (l'utilisateur `BANQUE` — `banque/banque@localhost:1521/FREEPDB1` — n'ayant pas `CREATE ANY DIRECTORY`).
   - Impasse sur la requête métier **Q4 (division relationnelle)** : la première écriture par double `NOT EXISTS` dépassait 40 s sur `350 872` lignes sans index ; réécrite en division par comptage (`HAVING COUNT(DISTINCT m.categorie) = (SELECT COUNT(DISTINCT categorie) FROM mission)`), exécutée en < 1 s (`19 318` bénévoles polyvalents).
   - Validation **C1–C9** : concordance exacte entre l'audit CSV et Oracle (`C1 = 21 263`, `C2 = 358`, `C3 = 323 496`, `C4 = 2026-11-15 / 7 956`, `C5 = 2 054 212 / 1 436 231 / 2 971 332 €`, `C6 = 12 183`, `C7 = 40`, `C8 = 1 631`, `C9 = 81 299 / 80 803 / 80 762 / 80 632`).
