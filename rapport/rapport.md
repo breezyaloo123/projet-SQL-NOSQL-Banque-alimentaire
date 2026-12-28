@@ -185,8 +185,8 @@ Les deux ADR complets (une page chacun, modèle Nygard) sont dans `L8_ADR/`. Les
 |---|---|
 | Dépôt Git partagé, alimenté par chaque membre | historique du dépôt : commits de Yassine, Alassane et Alex |
 | Scripts exécutables dans l'ordre, sans erreur, sur un kit neuf, avec les CSV | ordre d'exécution dans `README.md` ; chaîne L1 → L5 vérifiée sur un schéma neuf ; scripts L6 relancés |
-| Journal de bord daté (décisions, erreurs au message exact, résolutions) | `journal.md`, annexe D |
-| Déclaration d'usage de l'IA | `declaration_ia.md`, annexe D |
+| Journal de bord daté (décisions, erreurs au message exact, résolutions) | `Journal_de_bord.md`, annexe D |
+| Déclaration d'usage de l'IA | `Declaration_usage_IA.md`, annexe D |
 
 <<<SAUT>>>
 
@@ -370,4 +370,4 @@ INSCRIPTIONS_GLOBALES
 
 ## Annexe D — Journal de bord et déclaration d'usage de l'IA
 
-Le journal de bord (`journal.md`) et la déclaration d'usage de l'IA (`declaration_ia.md`) sont joints au dépôt.
+Le journal de bord (`Journal_de_bord.md`) et la déclaration d'usage de l'IA (`Declaration_usage_IA.md`) sont joints au dépôt.
